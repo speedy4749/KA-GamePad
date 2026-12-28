@@ -31,7 +31,7 @@ jobs:
           unzip -q KA_GamePad_Android_Studio_Project.zip -d source
 
       - name: Build APK
-        working-directory: source/KA_GamePad
+        working-directory: source
         run: gradle assembleDebug
 
       - name: Upload APK
