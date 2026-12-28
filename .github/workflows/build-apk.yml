@@ -1,0 +1,41 @@
+
+name: Build KA GamePad APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'KA_GamePad_Android_Studio_Project.zip'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/gradle-build-action@v3
+        with:
+          gradle-version: '8.7'
+
+      - name: Extract project
+        run: |
+          unzip -q KA_GamePad_Android_Studio_Project.zip -d source
+
+      - name: Build APK
+        working-directory: source/KA_GamePad
+        run: gradle assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: KA-GamePad-APK
+          path: source/KA_GamePad/app/build/outputs/apk/debug/app-debug.apk
